@@ -1,5 +1,5 @@
-// const serverURL = "https://colorful-squid-natebotics-856a73dd.koyeb.app";
-const serverURL = "https://nasty-zoe-natebotics-7b2ede31.koyeb.app";
+const serverURL = "https://colorful-squid-natebotics-856a73dd.koyeb.app";
+// const serverURL = "http://localhost:3000";
 async function getYears() {
     try {
         const response = await fetch(
@@ -25,9 +25,17 @@ async function fetchEventDetails(year, eventCode) {
 }
 
 async function fetchQualMatches(year, eventCode) {
-    const response = await fetch(`${serverURL}/api/${year}/${eventCode}/quals`);
-    const data = await response.json();
-    return data;
+    const response = await fetch(
+        `${serverURL}/api/${year}/${eventCode}/quals`
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            `Failed to fetch qualification matches: ${response.status}`
+        );
+    }
+
+    return await response.json();
 }
 
 async function fetchTeamList(year) {
